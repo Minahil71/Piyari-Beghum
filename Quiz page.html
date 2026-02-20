@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Beghum Knowledge Test</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 30px;
+}
+
+.question-box {
+    background: white;
+    width: 500px;
+    padding: 25px;
+    margin: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    transition: 0.3s;
+}
+
+.question-box.locked {
+    opacity: 0.5;
+}
+
+.question-box h3 {
+    color: #ff4d6d;
+    margin-left: 30px;
+}
+
+.question-box .flower {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 24px;
+}
+
+.question-box .locked-cross {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    color: red;
+    display: none;
+}
+
+.question-box.locked .locked-cross {
+    display: block;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e63956;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    background: #bfbfbf;
+}
+
+#wrongPopup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #000000, #f8cdda);
+    padding: 40px;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    width: 600px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    animation: shake 0.4s ease-in-out 2;
+}
+
+#wrongPopup button {
+    width: auto;
+    margin-top: 20px;
+    background: #ff4d6d;
+    color: white;
+}
+
+@keyframes shake {
+    0% { transform: translate(-50%, -50%) translateX(0); }
+    25% { transform: translate(-50%, -50%) translateX(-10px); }
+    50% { transform: translate(-50%, -50%) translateX(10px); }
+    75% { transform: translate(-50%, -50%) translateX(-10px); }
+    100% { transform: translate(-50%, -50%) translateX(0); }
+}
+</style>
+
+<script>
+let lockedQuestions = {}; // Track locked questions
+
+function correctAnswer(page, questionId) {
+    if(lockedQuestions[questionId]) return;
+    lockQuestion(questionId);
+
+    var correctSound = new Audio("https://www.soundjay.com/misc/sounds/bell-ringing-05.wav");
+    correctSound.play();
+
+    setTimeout(function(){
+        window.location.href = page;
+    }, 1200);
+}
+
+function wrongAnswer(button, questionId) {
+    if(lockedQuestions[questionId]) return;
+    lockQuestion(questionId);
+
+    var wrongSound = new Audio("https://www.soundjay.com/button/beep-10.wav");
+    wrongSound.play();
+    document.getElementById("wrongPopup").style.display = "block";
+}
+
+function lockQuestion(questionId) {
+    lockedQuestions[questionId] = true;
+    const box = document.getElementById(questionId);
+    box.classList.add('locked'); // add faded style
+    const buttons = box.querySelectorAll('button');
+    buttons.forEach(btn => btn.disabled = true);
+}
+
+function backToQuiz() {
+    document.getElementById("wrongPopup").style.display = "none";
+}
+
+function backToIndex() {
+    window.location.href = 'index.html';
+}
+</script>
+
+</head>
+<body>
+
+<h1>Begum Knowledge Test 😌💖</h1>
+
+<div class="question-box" id="q1">
+<span class="flower">🌸</span>
+<span class="locked-cross">❌</span>
+<h3>1. What's her dream car?</h3>
+<button onclick="wrongAnswer(this, 'q1')">Sonata😌</button>
+<button onclick="wrongAnswer(this, 'q1')">Revo Dala🤡</button>
+<button onclick="wrongAnswer(this, 'q1')">Sportage🤡</button>
+<button onclick="correctAnswer('quiz 1.html', 'q1')">Vigo Dala🌺</button>
+<button onclick="wrongAnswer(this, 'q1')">Bugatti Chiron Super Sport 300+✨🎀</button>
+<button onclick="backToIndex()">⬅️ Back</button>
+</div>
+
+<div class="question-box" id="q2">
+<span class="flower">🌸</span>
+<span class="locked-cross">❌</span>
+<h3>2. Her 1st love?</h3>
+<button onclick="wrongAnswer(this, 'q2')">Biryani😁</button>
+<button onclick="correctAnswer('quiz 2.html', 'q2')">Omelet🙌</button>
+<button onclick="wrongAnswer(this, 'q2')">Coke🍷</button>
+<button onclick="wrongAnswer(this, 'q2')">Coffee☕</button>
+<button onclick="wrongAnswer(this, 'q2')">Special Cream Chart😋</button>
+<button onclick="backToIndex()">⬅️ Back</button>
+</div>
+
+<div class="question-box" id="q3">
+<span class="flower">🌸</span>
+<span class="locked-cross">❌</span>
+<h3>3. Whats the car mendhi trauma?</h3>
+<button onclick="correctAnswer('quiz 3.html', 'q3')">1st trial by maha😌</button>
+<button onclick="wrongAnswer(this, 'q3')">ugly mendhi make her cry🤧</button>
+<button onclick="wrongAnswer(this, 'q3')">Accident happened but prioratized mendhi first😭</button>
+<button onclick="wrongAnswer(this, 'q3')">Deadly Mendhi Scarches🔪</button>
+<button onclick="wrongAnswer(this, 'q3')">Petrol khatam🤡</button>
+<button onclick="backToIndex()">⬅️ Back</button>
+</div>
+
+<div class="question-box" id="q4">
+<span class="flower">🌸</span>
+<span class="locked-cross">❌</span>
+<h3>4. When she cried the most?</h3>
+<button onclick="wrongAnswer(this, 'q4')">Aneeq bhai ki narazgi.🔪</button>
+<button onclick="correctAnswer('quiz 4.html', 'q4')">Board exam results🤡</button>
+<button onclick="wrongAnswer(this, 'q4')">Maha sy pehli larai🤧</button>
+<button onclick="wrongAnswer(this, 'q4')">Novel character ki death pr😭</button>
+<button onclick="wrongAnswer(this, 'q4')">Birthday Surprise pr🎀</button>
+<button onclick="backToIndex()">⬅️ Back</button>
+</div>
+
+<div class="question-box" id="q5">
+<span class="flower">🌸</span>
+<span class="locked-cross">❌</span>
+<h3>5. Whats the most traumatizing word used by noor to maha?</h3>
+<button onclick="wrongAnswer(this, 'q5')">Tumne mughy rulaya hai😭</button>
+<button onclick="wrongAnswer(this, 'q5')">Mainy tumhe esi nahi smjha tha😭</button>
+<button onclick="correctAnswer('quiz 5.html', 'q5')">Bad mai ati ho😭</button>
+<button onclick="wrongAnswer(this, 'q5')">Tumne b duniya ki trha mugh pr yaqeen nahi kia tha😭</button>
+<button onclick="wrongAnswer(this, 'q5')">Jao i need to hangout with university friends not you😭</button>
+<button onclick="backToIndex()">⬅️ Back</button>
+</div>
+
+<div class="question-box" id="q6">
+<span class="flower">🌸</span>
+<span class="locked-cross">❌</span>
+<h3>6. What she likes the most?</h3>
+<button onclick="correctAnswer('quiz 6.html', 'q6')">Food😋</button>
+<button onclick="correctAnswer('quiz6.html', 'q6')">r flowers💐</button>
+<button onclick="wrongAnswer(this, 'q6')">Jhumky✨</button>
+<button onclick="wrongAnswer(this, 'q6')">Neend😴</button>
+<button onclick="wrongAnswer(this, 'q6')">Ice cream🍨</button>
+<button onclick="wrongAnswer(this, 'q6')">Churiyan🎀</button>
+<button onclick="backToIndex()">⬅️ Back</button>
+</div>
+
+<div id="wrongPopup">
+I TOLD YOU BEFORE 19 20 SAAL KA SATH HY I KNOW HER BETTER 😌😌 <br><br>
+ALTHOUGH SHE IS YOUR NOW BUT SHE WAS , IS AND WILL ALWAYS MINE TOO💕... BUT NOW AS A SISTER I ADVICE YOU TO START MAKING NEW BAHANAAAA 😂😂 <br><br>
+BECAUSE AB TOH LARAI HOGI 🤡 <br><br>
+AP ITNIII SI BAAT NAHI JNTY APNI BEGHUM K BARY MAI?? 😭 NOT FAIR! 😭 <br><br>
+YOU HAVE TO PAY FOR IT 😁🔪 <br><br>
+BEST OF LUCK 🤡🤡
+<br>
+<button onclick="backToQuiz()">⬅️ Back to Quiz</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Protected Website</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 320px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flower {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #ff4d6d;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: none;
+            background: #ff4d6d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e63956;
+        }
+
+        #content {
+            display: none;
+            text-align: center;
+            color: white;
+        }
+
+        /* UPDATED WRONG MESSAGE STYLE */
+        #wrongMessage {
+            display: none;
+            text-align: center;
+            color: #fff;
+            font-size: 18px;
+            padding: 40px;
+            max-width: 650px;
+            background: linear-gradient(135deg, #000000, #f8cdda);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        #wrongMessage h2 {
+            color: #ff7fbb;
+        }
+
+        #wrongMessage h3 {
+            color: #000000;
+        }
+
+    </style>
+
+    <script>
+        function checkLogin() {
+            var name = document.getElementById("name").value;
+            var password = document.getElementById("password").value;
+
+            if (name === "MERI_BEGHUM" && password === "Piyari_Saali") {
+                // Redirect to Quiz page
+                window.location.href = "Quiz page.html";
+            } else {
+                var audio = new Audio("https://www.soundjay.com/button/beep-07.wav");
+                audio.play();
+
+                document.getElementById("login").style.display = "none";
+                document.getElementById("wrongMessage").style.display = "block";
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="login-box" id="login">
+        <div class="flower">🌸</div>
+        <h2>Welcome</h2>
+        <input type="text" id="name" placeholder="Enter Your Name">
+        <input type="password" id="password" placeholder="Enter Your Password">
+        <button onclick="checkLogin()">Login</button>
+    </div>
+
+    <div id="content">
+        <h1>Welcome to My Website 💖</h1>
+        <p>You have successfully logged in!</p>
+    </div>
+
+    <div id="wrongMessage">
+        <h2>HAHAHA nahi ata name or password 😭</h2>
+        <p>Trying to affect my privacy 😁</p>
+        <p>If you are an unauthorized user please BAZZ AYOOO 🤡🤡</p>
+        <p>Bro apki pohnch sy bahir sy name or password so better to not try again 🔪🔪</p>
+        <h3>THANKYOU 😁😁</h3>
+    </div>
+
+</body>
+</html>

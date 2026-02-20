@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memories</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4b6c2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-box {
+            background: white;
+            width: 550px;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        img {
+            width: 260px;
+            height: 490px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        figcaption {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            padding: 10px 22px;
+            border-radius: 15px;
+            border: none;
+            background: #f4b6c2;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #ec9fb3;
+        }
+    </style>
+
+    <script>
+        function goBack() {
+            window.location.href = "Quiz page.html";
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div class="main-box">
+
+        <h2>MEMORIESS FOR YOU😭❤</h2>
+
+        <figure>
+            <img src="WhatsApp Image 2026-02-20 at 7.51.04 PM.jpeg" alt="Noor">
+            <figcaption>APKI BEGHUM 😭🎀</figcaption>
+        </figure>
+
+        <button class="back-btn" onclick="goBack()">⬅ Back to Quiz</button>
+
+    </div>
+
+</body>
+</html>
